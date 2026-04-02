@@ -1,0 +1,46 @@
+<section class="attendance-list-page">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">Attendance records</span>
+      <h2>Attendance List</h2>
+      <p>Review daily entries inside a soft-card table with role-based actions.</p>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Attendance ID</th>
+            <th>User ID</th>
+            <th>User Name</th>
+            <th>Recorded By</th>
+            <th>Recorded By User</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Course</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of attendanceList">
+            <td>{{ item.attendanceId }}</td>
+            <td>{{ item.userId }}</td>
+            <td>{{ item.userName }}</td>
+            <td>{{ item.recordedBy }}</td>
+            <td>{{ item.recordedByUserName }}</td>
+            <td>{{ item.date | date:'yyyy-MM-dd' }}</td>
+            <td><span class="status-pill">{{ item.status }}</span></td>
+            <td>{{ item.course }}</td>
+            <td class="action-cluster">
+              <button *ngIf="roleId === 1 || roleId === 2 || role === 'admin' || role === 'staff'" (click)="editAttendance(item.attendanceId)" class="edit-btn">Edit</button>
+              <button *ngIf="roleId === 1 || role === 'admin'" (click)="deleteAttendance(item.attendanceId)" class="delete-btn">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="attendanceList.length === 0"><td colspan="9" class="no-data">No attendance records found</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

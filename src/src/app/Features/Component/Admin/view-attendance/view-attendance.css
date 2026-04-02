@@ -1,0 +1,18 @@
+.attendance-list-page { display: grid; gap: 20px; }
+.table-card {
+  background: rgba(255,255,255,0.84);
+  border-radius: 30px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.72);
+}
+.table-wrapper { overflow-x: auto; }
+.action-cluster { display: flex; gap: 10px; flex-wrap: wrap; }
+.status-pill {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.12);
+  color: #0f766e;
+  font-weight: 800;
+}

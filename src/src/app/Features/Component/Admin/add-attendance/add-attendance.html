@@ -1,0 +1,52 @@
+<section class="attendance-page">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">Attendance form</span>
+      <h2>{{ isEditMode ? 'Edit Attendance' : 'Add Attendance' }}</h2>
+      <p>Create or update attendance entries with the refreshed panel design.</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="attendanceForm" (ngSubmit)="saveAttendance()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>User ID</label>
+          <input type="number" formControlName="userId" placeholder="Enter User ID" [readonly]="role === 'student'" />
+          <small *ngIf="attendanceForm.get('userId')?.touched && attendanceForm.get('userId')?.invalid">User ID is required</small>
+        </div>
+
+        <div class="form-group">
+          <label>Recorded By</label>
+          <input type="number" formControlName="recordedBy" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" formControlName="date" />
+          <small *ngIf="attendanceForm.get('date')?.touched && attendanceForm.get('date')?.invalid">Date is required</small>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select formControlName="status">
+            <option value="">-- Select Status --</option>
+            <option *ngFor="let item of statusList" [value]="item">{{ item }}</option>
+          </select>
+          <small *ngIf="attendanceForm.get('status')?.touched && attendanceForm.get('status')?.invalid">Status is required</small>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Course</label>
+          <input type="text" formControlName="course" placeholder="Enter Course Name" />
+          <small *ngIf="attendanceForm.get('course')?.touched && attendanceForm.get('course')?.invalid">Course is required</small>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="save-btn">{{ isEditMode ? 'Update Attendance' : 'Save Attendance' }}</button>
+        <button type="button" class="reset-btn" (click)="resetForm()">Reset</button>
+      </div>
+    </form>
+  </div>
+</section>

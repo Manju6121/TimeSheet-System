@@ -1,0 +1,26 @@
+.users-page { display: grid; gap: 20px; }
+.table-shell {
+  background: rgba(255,255,255,0.84);
+  border: 1px solid rgba(255,255,255,0.72);
+  border-radius: 30px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  overflow: auto;
+}
+.action-buttons, .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.view-btn { background: rgba(20, 184, 166, 0.14); color: #0f766e; font-weight: 800; }
+.edit-btn { background: rgba(91, 95, 239, 0.14); color: var(--primary); font-weight: 800; }
+.delete-btn { background: rgba(239, 68, 68, 0.16); color: #b91c1c; font-weight: 800; }
+.dialog-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; padding: 28px 28px 12px; }
+.dialog-head h3 { margin: 10px 0 0; font-size: 30px; }
+.detail-card { max-width: 900px; }
+.detail-grid { padding: 0 28px 28px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.detail-grid div { background: rgba(91,95,239,0.05); border-radius: 20px; padding: 16px; display: grid; gap: 8px; }
+.detail-grid span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 800; }
+.detail-grid strong { font-size: 16px; }
+.full-row { grid-column: 1 / -1; }
+.edit-layout { padding: 0 28px 28px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.pale-btn, .close-btn { background: rgba(20, 33, 61, 0.08); color: var(--text); }
+.save-btn { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; font-weight: 800; }
+@media (max-width: 720px) { .detail-grid, .form-grid { grid-template-columns: 1fr; } .dialog-head { flex-direction: column; } }

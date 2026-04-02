@@ -1,0 +1,99 @@
+<section class="users-page">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">User directory</span>
+      <h2>Registered Users</h2>
+      <p>Browse, inspect, and manage user records in a cleaner table layout.</p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading users...</div>
+
+  <div class="table-shell" *ngIf="!loading && users.length > 0">
+    <table *ngIf="!loading && users.length > 0" class="users-table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>User Name</th>
+          <th>Email</th>
+          <th>Role Id</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users; trackBy: trackByUserId">
+          <td>{{ user.id }}</td>
+          <td>{{ user.userName }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.roleId }}</td>
+          <td class="action-buttons">
+            <button type="button" class="view-btn" (click)="viewUser(user)">View</button>
+            <button type="button" class="edit-btn" (click)="editUser(user)">Edit</button>
+            <button *ngIf="isAdmin" type="button" class="delete-btn" (click)="deleteUser(user.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && users.length === 0" class="no-data">No users found.</div>
+</section>
+
+<div class="modal-backdrop" *ngIf="showViewModal">
+  <div class="modal-box detail-card">
+    <div class="dialog-head">
+      <div>
+        <span class="section-tag">Profile snapshot</span>
+        <h3>User Details</h3>
+      </div>
+      <button type="button" class="close-btn pale-btn" (click)="closeModal()">Close</button>
+    </div>
+
+    <div class="detail-grid">
+      <div><span>Id</span><strong>{{ selectedUser?.id }}</strong></div>
+      <div><span>User Name</span><strong>{{ selectedUser?.userName }}</strong></div>
+      <div><span>Email</span><strong>{{ selectedUser?.email }}</strong></div>
+      <div><span>Role Id</span><strong>{{ selectedUser?.roleId }}</strong></div>
+      <div><span>Full Name</span><strong>{{ selectedUser?.fullname }}</strong></div>
+      <div><span>DOB</span><strong>{{ selectedUser?.dob | date:'dd-MM-yyyy' }}</strong></div>
+      <div><span>Gender</span><strong>{{ selectedUser?.gender }}</strong></div>
+      <div><span>Phone</span><strong>{{ selectedUser?.phone }}</strong></div>
+      <div class="full-row"><span>Address</span><strong>{{ selectedUser?.address }}</strong></div>
+      <div><span>Department</span><strong>{{ selectedUser?.department }}</strong></div>
+      <div><span>Year</span><strong>{{ selectedUser?.year }}</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="showEditModal">
+  <div class="modal-box large">
+    <div class="dialog-head">
+      <div>
+        <span class="section-tag">Modify record</span>
+        <h3>Edit User</h3>
+      </div>
+      <button type="button" class="close-btn pale-btn" (click)="closeModal()">Cancel</button>
+    </div>
+
+    <form [formGroup]="editForm" (ngSubmit)="updateUser()" class="edit-layout">
+      <div class="form-grid">
+        <div class="form-group"><label>User Name</label><input type="text" formControlName="userName"><small class="error" *ngIf="f['userName'].touched && f['userName'].invalid">User name is required</small></div>
+        <div class="form-group"><label>Email</label><input type="email" formControlName="email"><small class="error" *ngIf="f['email'].touched && f['email'].invalid">Valid email is required</small></div>
+        <div class="form-group"><label>Password</label><input type="password" formControlName="password"></div>
+        <div class="form-group" *ngIf="!isStudent"><label>Role</label><select formControlName="roleId"><option [value]="1">Admin</option><option [value]="2">Staff</option><option [value]="3">Student</option></select></div>
+        <div class="form-group"><label>Full Name</label><input type="text" formControlName="fullname"><small class="error" *ngIf="f['fullname'].touched && f['fullname'].invalid">Full name is required</small></div>
+        <div class="form-group"><label>DOB</label><input type="date" formControlName="dob"><small class="error" *ngIf="f['dob'].touched && f['dob'].invalid">DOB is required</small></div>
+        <div class="form-group"><label>Gender</label><input type="text" formControlName="gender"><small class="error" *ngIf="f['gender'].touched && f['gender'].invalid">Gender is required</small></div>
+        <div class="form-group"><label>Phone</label><input type="text" formControlName="phone"><small class="error" *ngIf="f['phone'].touched && f['phone'].invalid">Phone is required</small></div>
+        <div class="form-group"><label>Address</label><input type="text" formControlName="address"><small class="error" *ngIf="f['address'].touched && f['address'].invalid">Address is required</small></div>
+        <div class="form-group"><label>Department</label><input type="text" formControlName="department"><small class="error" *ngIf="f['department'].touched && f['department'].invalid">Department is required</small></div>
+        <div class="form-group"><label>Year</label><input type="number" formControlName="year"><small class="error" *ngIf="f['year'].touched && f['year'].invalid">Year is required</small></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="save-btn">Update</button>
+        <button type="button" class="close-btn pale-btn" (click)="closeModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

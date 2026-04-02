@@ -1,0 +1,45 @@
+<div class="auth-shell">
+  <section class="auth-showcase">
+    <div class="showcase-badge">Attendance Tracker</div>
+    <h1>Welcome back to your smarter campus workspace.</h1>
+    <p>
+      Sign in to manage attendance, users, and activity from a clean new dashboard experience.
+    </p>
+    <div class="showcase-points">
+      <span>Realtime records</span>
+      <span>Role-based access</span>
+      <span>Fresh modern UI</span>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="panel-tag">Secure access</div>
+    <h2>Login</h2>
+    <p class="panel-subtext">Enter your account details to continue.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" formControlName="userName" placeholder="Enter your username">
+        <div class="error" *ngIf="loginForm.get('userName')?.touched && loginForm.get('userName')?.invalid">
+          Username is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="Enter your password">
+        <div class="error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Password is required
+        </div>
+      </div>
+
+      <button type="submit" class="auth-button">Sign In</button>
+
+      <p class="switch-link">
+        New here?
+        <a routerLink="/signup">Create account</a>
+      </p>
+    </form>
+  </section>
+</div>

@@ -1,0 +1,86 @@
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div>
+        <span class="brand-kicker">Control center</span>
+        <h2 class="logo">{{ panelTitle }}</h2>
+      </div>
+
+      <div class="admin-profile-box" (click)="openProfilePopup()">
+        <div class="profile-orb">{{ userDetails?.userName?.charAt(0) || 'A' }}</div>
+        <div>
+          <h3>{{ userName }}</h3>
+          <p>{{ role }}</p>
+          <small>Open profile card</small>
+        </div>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a *ngIf="auth.isAdmin()" routerLink="register" routerLinkActive="active">Role Studio</a>
+      <a *ngIf="auth.isAdmin() || auth.isStaff()" routerLink="new-user" routerLinkActive="active">User Onboarding</a>
+      <a *ngIf="auth.isAdmin() || auth.isStaff() || auth.isStudent()" routerLink="add-attendance" routerLinkActive="active">Attendance Form</a>
+      <a routerLink="view-attendance" routerLinkActive="active">Attendance Grid</a>
+      <a routerLink="view-users" routerLinkActive="active">User Directory</a>
+      <a (click)="logout()">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="workspace">
+    <header class="workspace-banner">
+      <div>
+        <span class="section-tag">Dashboard view</span>
+        <h1>{{ panelTitle }}</h1>
+        <p>All modules now use a softer editorial look with glass panels and rounded layouts.</p>
+      </div>
+      <div class="banner-metrics">
+        <div><strong>{{ role | titlecase }}</strong><span>Access level</span></div>
+        <div><strong>{{ userName }}</strong><span>Current user</span></div>
+      </div>
+    </header>
+
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>
+
+<div class="modal-overlay" *ngIf="showProfilePopup">
+  <div class="profile-modal creative-popup">
+    <div class="popup-header">
+      <div class="profile-top">
+        <div class="avatar-circle">{{ userDetails?.userName?.charAt(0) || 'A' }}</div>
+        <div class="profile-intro">
+          <span class="section-tag">Profile overview</span>
+          <h2>{{ userDetails?.fullname || userDetails?.userName }}</h2>
+          <p>{{ userDetails?.email }}</p>
+          <span class="role-badge">{{ userDetails?.roleId == 1 ? 'Administrator' : 'User' }}</span>
+        </div>
+      </div>
+      <button class="close-btn creative-close" (click)="closeProfilePopup()">Close</button>
+    </div>
+
+    <div class="popup-loading" *ngIf="isLoadingProfile">
+      <div class="loader-ring"></div>
+      <p>Loading profile details...</p>
+    </div>
+
+    <div class="popup-body" *ngIf="!isLoadingProfile && userDetails">
+      <div class="profile-grid">
+        <div class="info-box"><span>User ID</span><strong>{{ userDetails.id }}</strong></div>
+        <div class="info-box"><span>User Name</span><strong>{{ userDetails.userName }}</strong></div>
+        <div class="info-box"><span>Role ID</span><strong>{{ userDetails.roleId }}</strong></div>
+        <div class="info-box"><span>Gender</span><strong>{{ userDetails.gender }}</strong></div>
+        <div class="info-box"><span>Phone</span><strong>{{ userDetails.phone }}</strong></div>
+        <div class="info-box"><span>Department</span><strong>{{ userDetails.department }}</strong></div>
+        <div class="info-box full-width"><span>Address</span><strong>{{ userDetails.address }}</strong></div>
+        <div class="info-box"><span>Year</span><strong>{{ userDetails.year }}</strong></div>
+      </div>
+    </div>
+
+    <div class="popup-footer" *ngIf="!isLoadingProfile">
+      <button class="action-btn secondary-btn" (click)="closeProfilePopup()">Close</button>
+      <button class="action-btn primary-btn">Profile Active</button>
+    </div>
+  </div>
+</div>

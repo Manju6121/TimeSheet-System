@@ -1,0 +1,64 @@
+<section class="role-shell">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">Role management</span>
+      <h2>{{ isEditMode ? 'Update Existing Role' : 'Create New Role' }}</h2>
+      <p>Maintain access levels with a cleaner, card-based control panel.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()" class="role-form">
+    <div class="form-group">
+      <label for="roleName">Role Name</label>
+      <input id="roleName" type="text" formControlName="roleName" class="form-control" placeholder="Enter role name" />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <input id="description" type="text" formControlName="description" class="form-control" placeholder="Enter description" />
+    </div>
+
+    <div class="button-group">
+      <button type="submit" class="btn btn-primary">{{ isEditMode ? 'Update Role' : 'Add Role' }}</button>
+      <button type="button" class="btn btn-info" (click)="openRolesPopup()">Browse Roles</button>
+      <button type="button" class="btn btn-secondary" (click)="resetForm()">Clear</button>
+    </div>
+  </form>
+</section>
+
+<div class="popup-overlay" *ngIf="showRolesPopup">
+  <div class="popup-box">
+    <div class="popup-header">
+      <div>
+        <span class="section-tag">Directory</span>
+        <h3>All Roles</h3>
+      </div>
+      <button class="close-btn soft-close" (click)="closeRolesPopup()">Close</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Role ID</th>
+            <th>Role Name</th>
+            <th>Description</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let role of roles">
+            <td>{{ role.roleID }}</td>
+            <td>{{ role.roleName }}</td>
+            <td>{{ role.description }}</td>
+            <td class="table-actions">
+              <button class="btn btn-warning btn-sm" (click)="editRole(role)">Edit</button>
+              <button class="btn btn-danger btn-sm" (click)="deleteRole(role.roleID)">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="roles.length === 0"><td colspan="4">No roles found</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,96 @@
+.signup-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  padding: 28px;
+}
+
+.signup-intro,
+.signup-panel {
+  border-radius: 36px;
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+
+.signup-intro {
+  background: linear-gradient(160deg, #14213d, #2d6cdf 55%, #74d4c9);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.intro-chip {
+  width: fit-content;
+  margin-bottom: 22px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+.signup-intro h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2.2rem, 3vw, 4rem);
+  line-height: 1.08;
+}
+
+.signup-intro p {
+  margin: 0;
+  color: rgba(255,255,255,0.86);
+  line-height: 1.8;
+}
+
+.signup-panel {
+  background: rgba(255,255,255,0.86);
+  border: 1px solid rgba(255,255,255,0.7);
+}
+
+.signup-panel h2 {
+  margin: 0;
+  font-size: 40px;
+}
+
+.signup-subtext {
+  margin: 10px 0 26px;
+  color: var(--muted);
+}
+
+.signup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.signup-wide {
+  grid-column: 1 / -1;
+}
+
+.signup-button {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #14213d, #2d6cdf);
+  color: #fff;
+  font-weight: 800;
+}
+
+@media (max-width: 980px) {
+  .signup-shell {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .signup-intro,
+  .signup-panel {
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .signup-grid {
+    grid-template-columns: 1fr;
+  }
+}
